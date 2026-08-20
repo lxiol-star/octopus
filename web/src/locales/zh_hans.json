@@ -403,7 +403,14 @@
             "stopFailed": "停止失败",
             "waitingChannelSelection": "正在等待选择渠道",
             "waitingResponse": "正在等待上游响应",
-            "responseStreaming": "上游已响应，流式传输正在进行"
+            "responseStreaming": "上游已响应，流式传输正在进行",
+            "images": "图片",
+            "inlineImage": "内联图片",
+            "imageUnavailable": "图片无法加载",
+            "openImage": "在新标签页打开",
+            "closeImage": "关闭预览",
+            "actualSize": "原始尺寸",
+            "fitImage": "适应窗口"
         }
     },
     "channel": {

@@ -11,6 +11,8 @@ import { ApiError } from '@/api/client';
 import { useGroupList, useUpdateGroupActiveItem } from '@/api/group';
 import { useModelChannelList } from '@/api/model';
 import { getModelIcon } from '@/lib/model-icons';
+import { type LogImage } from '@/lib/log-images';
+import { LogImageStrip, LogImageViewer } from './Images';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
@@ -167,6 +169,7 @@ function LogCardContent({ log }: { log: RelayLogOverview }) {
     const updateActiveItem = useUpdateGroupActiveItem();
     const stopAttempt = useStopAttempt();
     const [switchingItemId, setSwitchingItemId] = useState<number | null>(null);
+    const [viewerImage, setViewerImage] = useState<LogImage | null>(null);
     const duration = useOverviewDuration(log);
     const actualModel = log.actual_model || runningAttempt?.model_name || attempts[attempts.length - 1]?.model_name || log.request_model;
     const activeState = log.state;
@@ -187,7 +190,10 @@ function LogCardContent({ log }: { log: RelayLogOverview }) {
     );
 
     useEffect(() => {
-        if (!isOpen) setLeftTab('group');
+        if (!isOpen) {
+            setLeftTab('group');
+            setViewerImage(null);
+        }
     }, [isOpen]);
 
     return (
@@ -308,7 +314,10 @@ function LogCardContent({ log }: { log: RelayLogOverview }) {
                                                     <span>{t('detailUnavailable')}</span>
                                                 </div>
                                             ) : (
-                                                <DeferredJsonContent content={requestBody.data} fallbackText={t('noRequestContent')} />
+                                                <>
+                                                    <LogImageStrip content={requestBody.data} onSelect={setViewerImage} />
+                                                    <DeferredJsonContent content={requestBody.data} fallbackText={t('noRequestContent')} />
+                                                </>
                                             )
                                         ) : !activeGroup ? (
                                             <div className="flex h-full items-center justify-center px-4 text-xs text-muted-foreground">
@@ -462,7 +471,10 @@ function LogCardContent({ log }: { log: RelayLogOverview }) {
                                                 <span>{t('detailUnavailable')}</span>
                                             </div>
                                         ) : (
-                                            <DeferredJsonContent content={responseBody.data} fallbackText={t('noResponseContent')} />
+                                            <>
+                                                <LogImageStrip content={responseBody.data} onSelect={setViewerImage} />
+                                                <DeferredJsonContent content={responseBody.data} fallbackText={t('noResponseContent')} />
+                                            </>
                                         )}
                                     </div>
                                 </div>
@@ -501,6 +513,8 @@ function LogCardContent({ log }: { log: RelayLogOverview }) {
                             <span>{log.cache_write_tokens.toLocaleString()}</span>
                         </div>
                     </div>
+
+                    <LogImageViewer image={viewerImage} onClose={() => setViewerImage(null)} />
                 </MorphingDialogContent>
             </MorphingDialogContainer>
         </>

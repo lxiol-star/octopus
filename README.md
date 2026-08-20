@@ -18,6 +18,7 @@
 - 💰 **Price Sync** - Automatic model pricing updates
 - 🔃 **Model Sync** - Automatic synchronization of available model lists with channels
 - 📊 **Analytics** - Comprehensive request statistics, token consumption, and cost tracking
+- 🖼️ **Image Preview** - Preview images carried by vision requests and responses in the log detail; the server fetches them so the browser never has to reach the image host itself
 - 🎨 **Elegant UI** - Clean and beautiful web management panel
 - 🗄️ **Multi-Database Support** - Support for SQLite, MySQL, PostgreSQL
 
